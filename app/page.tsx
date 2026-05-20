@@ -1,9 +1,19 @@
-import Image from "next/image";
+import { BackpackSection } from "@/components/BackpackSection";
+import { BuildLogSection } from "@/components/BuildLogSection";
+import { ContactSection } from "@/components/ContactSection";
+import { FooterSection } from "@/components/FooterSection";
+import { HeroSection } from "@/components/HeroSection";
+import { QuestLogSection } from "@/components/QuestLogSection";
 
 export default function Home() {
   return (
-    <div>
-      <h1>Hello World</h1>
-    </div>
+    <main className="min-h-screen bg-theme-bg text-theme-brand font-serif selection:bg-theme-text selection:text-theme-bg">
+      <HeroSection />
+      <BuildLogSection />
+      <QuestLogSection />
+      <BackpackSection />
+      <ContactSection />
+      <FooterSection />
+    </main>
   );
 }
