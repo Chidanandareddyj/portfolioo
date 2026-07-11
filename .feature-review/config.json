@@ -1,0 +1,6 @@
+{
+  "schemaversion": "1.0.0",
+  "stateDirectory": "C:\\Users\\jlcre\\Documents\\portfolio\\.feature-review",
+  "maxFilesPerPrompt": 12,
+  "maxCharsPerFile": 20000
+}

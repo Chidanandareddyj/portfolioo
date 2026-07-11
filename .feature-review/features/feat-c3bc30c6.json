@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "feat-c3bc30c6",
+  "title": "Route /",
+  "route": "/",
+  "kind": "app-page",
+  "entryPath": "app/page.tsx",
+  "ownedFiles": [
+    "app/page.tsx"
+  ],
+  "contextFiles": [
+    "package.json",
+    "next.config.js",
+    "next.config.mjs",
+    "next.config.ts",
+    "tsconfig.json",
+    "eslint.config.js",
+    "eslint.config.mjs"
+  ],
+  "testFiles": [
+    "app/page.test.ts",
+    "app/page.test.tsx",
+    "app/page.spec.ts",
+    "app/page.spec.tsx"
+  ],
+  "status": "needs-fix",
+  "createdAt": "2026-06-01T07:54:19.308Z",
+  "updatedAt": "2026-06-01T07:55:05.856Z"
+}

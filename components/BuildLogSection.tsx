@@ -1,14 +1,50 @@
 /* eslint-disable @next/next/no-img-element */
 import { projects } from "@/components/data";
+import { DesktopPreview } from "@/components/DesktopPreview";
 
 function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
   if (project.previewUrl) {
     return (
-      <iframe
+      <DesktopPreview
         src={project.previewUrl}
         title={`${project.title} page preview`}
-        className="absolute inset-0 w-full h-full bg-theme-bg"
       />
+    );
+  }
+
+  if (project.preview === "cli") {
+    return (
+      <div className="absolute inset-0 bg-theme-bg p-4 font-raleway text-theme-text">
+        <div className="flex h-full flex-col overflow-hidden rounded-xl border border-theme-text/10 bg-[#1a1a1a] shadow-sm">
+          <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            <span className="ml-2 font-mono text-[10px] tracking-wide text-white/40">
+              feature-review
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col gap-2.5 overflow-hidden p-3 font-mono text-[11px] leading-relaxed sm:text-xs">
+            <p>
+              <span className="text-theme-brand">$</span>{" "}
+              <span className="text-white/80">npm i -g feature-review</span>
+            </p>
+            <p>
+              <span className="text-theme-brand">$</span>{" "}
+              <span className="text-white/80">feature-review map</span>
+            </p>
+            <p className="text-white/35">→ discovered 12 routes as features</p>
+            <p>
+              <span className="text-theme-brand">$</span>{" "}
+              <span className="text-white/80">feature-review review --limit 3</span>
+            </p>
+            <p className="text-white/35">→ reviewed · findings validated · report written</p>
+            <p className="mt-auto text-white/25">
+              npm package · Cursor SDK · Next.js
+            </p>
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -63,7 +99,7 @@ export function BuildLogSection() {
               key={project.title}
               className="group flex flex-col h-full rounded-2xl border border-theme-text/12 bg-theme-text/3 hover:bg-theme-text/6 transition-all duration-300 overflow-hidden hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className={`relative w-full bg-theme-text/8 overflow-hidden ${project.aspect}`}>
+              <div className="relative w-full aspect-video bg-theme-text/8 overflow-hidden">
                 <ProjectPreview project={project} />
                 <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/80 to-transparent pointer-events-none z-10" />
               </div>
@@ -91,7 +127,7 @@ export function BuildLogSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        View Live
+                        {project.preview === "cli" ? "View npm" : "View Live"}
                       </a>
                     ) : null}
                     {project.code ? (

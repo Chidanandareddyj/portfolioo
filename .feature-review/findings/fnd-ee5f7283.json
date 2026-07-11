@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "fnd-ee5f7283",
+  "featureId": "feat-c3bc30c6",
+  "route": "/",
+  "status": "open",
+  "createdAt": "2026-06-01T07:55:05.850Z",
+  "updatedAt": "2026-06-01T07:55:05.850Z",
+  "title": "Home route exports no metadata for SEO or social sharing",
+  "severity": "medium",
+  "category": "api-contract",
+  "confidence": "high",
+  "evidence": [
+    {
+      "path": "app/page.tsx",
+      "startLine": 8,
+      "endLine": 20,
+      "quote": "export default function Home() {\n  return (\n    <main className=\"min-h-screen bg-theme-bg text-theme-brand font-serif selection:bg-theme-text selection:text-theme-bg\">"
+    }
+  ],
+  "reasoning": "app/page.tsx is the App Router entry for / and only exports the default page component. There is no static metadata or generateMetadata export, so Next.js will not receive route-specific title, description, or Open Graph fields from this file.",
+  "recommendation": "Export metadata or generateMetadata from app/page.tsx (or a colocated layout) with title, description, and Open Graph fields appropriate for the portfolio home page.",
+  "suggestedTest": "Import the metadata export and assert required fields (title, description) are defined."
+}

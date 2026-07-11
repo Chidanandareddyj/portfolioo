@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "fnd-f6d251a7",
+  "featureId": "feat-c3bc30c6",
+  "route": "/",
+  "status": "open",
+  "createdAt": "2026-06-01T07:55:05.854Z",
+  "updatedAt": "2026-06-01T07:55:05.854Z",
+  "title": "All homepage sections are statically imported on the critical path",
+  "severity": "low",
+  "category": "performance",
+  "confidence": "medium",
+  "evidence": [
+    {
+      "path": "app/page.tsx",
+      "startLine": 1,
+      "endLine": 6,
+      "quote": "import { BackpackSection } from \"@/components/BackpackSection\";\nimport { BuildLogSection } from \"@/components/BuildLogSection\";\nimport { ContactSection } from \"@/components/ContactSection\";\nimport { FooterSection } from \"@/components/FooterSection\";\nimport { HeroSection } from \"@/components/HeroSection\";\nimport { QuestLogSection } from \"@/components/QuestLogSection\";"
+    }
+  ],
+  "reasoning": "Six section modules are eagerly imported at the top of the route module, so their dependency graph is resolved for every request to / before render. If any section is heavy or client-only, this increases initial JavaScript for the home route.",
+  "recommendation": "If bundle analysis shows large sections, lazy-load below-the-fold sections with next/dynamic and a loading fallback.",
+  "suggestedTest": "Measure / route client bundle size before and after splitting non-critical sections."
+}

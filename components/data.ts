@@ -27,19 +27,20 @@ export const pathCards: PathCardData[] = [
 
 export type Project = {
   title: string;
-  aspect: string;
   tags: string[];
   description: string;
   previewUrl?: string;
+  /** Terminal-style card for CLI/npm packages (no live site). */
+  preview?: "cli";
   live?: string;
   code?: string;
 };
 
 export const projects: Project[] = [
+  
   {
     title: "Byte Learn",
-    aspect: "aspect-[16/10]",
-    tags: ["Next.js", "Tailwind CSS", "Python", "TTS APIs", "LLM APIs"],
+    tags: ["Next.js", "Tailwind CSS", "Python", "Prisma", "Supabase", "LLM APIs"],
     description:
       "AI-powered educational video generation platform that turns text prompts into narrated learning videos with LLM-generated scripts, TTS narration, and automated animation workflows.",
     previewUrl: "https://bytelearn17.vercel.app/",
@@ -47,8 +48,34 @@ export const projects: Project[] = [
     code: "https://github.com/Chidanandareddyj/Byte_Learn_17",
   },
   {
+    title: "Feature Review",
+    tags: ["TypeScript", "CLI", "Cursor SDK", "Next.js", "npm"],
+    description:
+      "AI-powered route-level code review for Next.js apps. Maps each route into a reviewable feature, sends scoped context to the Cursor SDK, validates evidence, and writes structured findings.",
+    preview: "cli",
+    live: "https://www.npmjs.com/package/feature-review",
+    code: "https://github.com/Chidanandareddyj/featurereview",
+  },
+  {
+    title: "Simulated Decision",
+    tags: ["Next.js", "Tailwind CSS",  "Census Data", "Decision Prediction", "Supabase"],
+    description:
+      "Simulate and predict decisions from census data",
+    previewUrl: "https://simulatedecision.vercel.app/",
+    live: "https://simulatedecision.vercel.app/",
+    code: "https://github.com/Chidanandareddyj/simulatedecision",
+  },
+  {
+    title: "API Deck",
+    tags: ["Next.js", "Tailwind CSS", "API Documentation", "API Mocking", "Supabase"],
+    description:
+      "Describe your API data in plain English and get instant mock REST endpoints",
+    previewUrl: "https://apideckk.vercel.app/",
+    live: "https://apideckk.vercel.app/",
+    code: "https://github.com/Chidanandareddyj/apideck",
+  },
+  {
     title: "Careers Portal",
-    aspect: "aspect-[16/10]",
     tags: ["Next.js", "React", "PostgreSQL", "Prisma", "Supabase", "RBAC"],
     description:
       "Full-stack university careers portal with HR administration, role-based access controls, OTP verification, Supabase-backed authentication, and streamlined candidate application workflows.",
@@ -111,6 +138,12 @@ export const repositories: Repository[] = [
     "Byte Learn",
     "AI-powered platform that generates educational videos from prompts using LLM scripts, TTS narration, and animation workflows.",
     "https://github.com/Chidanandareddyj/Byte_Learn_17",
+    "",
+  ],
+  [
+    "Feature Review",
+    "AI-powered route-level code review CLI for Next.js — map routes, review with Cursor SDK, validate evidence, report findings.",
+    "https://github.com/Chidanandareddyj/featurereview",
     "",
   ],
   [
