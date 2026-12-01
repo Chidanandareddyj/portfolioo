@@ -8,7 +8,7 @@ export const profile = {
   email: "chidanandareddyjonnala@gmail.com",
   linkedin: "https://www.linkedin.com/in/chidananda-reddy-jonnala/",
   github: "https://github.com/Chidanandareddyj",
-  portfolio: "https://bytelearn17.vercel.app/",
+  portfolio: "https://www.chidanandareddy.tech/",
   resume: "/Chidananda_Reddy_Resume.pdf",
 };
 
@@ -25,6 +25,11 @@ export const pathCards: PathCardData[] = [
   { number: "02", label: "The Work", href: "#featured-builds" },
 ];
 
+export type CliLine = {
+  command: string;
+  output?: string;
+};
+
 export type Project = {
   title: string;
   tags: string[];
@@ -32,20 +37,33 @@ export type Project = {
   previewUrl?: string;
   /** Terminal-style card for CLI/npm packages (no live site). */
   preview?: "cli";
+  cli?: {
+    bin: string;
+    lines: CliLine[];
+    footer: string;
+  };
   live?: string;
   code?: string;
 };
 
 export const projects: Project[] = [
-  
   {
     title: "Byte Learn",
-    tags: ["Next.js", "Tailwind CSS", "Python", "Prisma", "Supabase", "LLM APIs"],
+    tags: ["Next.js", "FastAPI", "Docker", "Manim", "Prisma", "Supabase"],
     description:
-      "AI-powered educational video generation platform that turns text prompts into narrated learning videos with LLM-generated scripts, TTS narration, and automated animation workflows.",
+      "Turns a text prompt into a chalkboard-style narrated lesson. FastAPI and Docker run the Manim animation pipeline, and lessons can be narrated in nine Indian languages.",
     previewUrl: "https://bytelearn17.vercel.app/",
     live: "https://bytelearn17.vercel.app/",
     code: "https://github.com/Chidanandareddyj/Byte_Learn_17",
+  },
+  {
+    title: "OptionPilot",
+    tags: ["Next.js", "TypeScript", "Prisma", "Neon", "Upstox"],
+    description:
+      "Options strategy engine for NSE and BSE F&O. It prices 12 multi-leg strategies on live Upstox option chains, then shows payoff, max profit and loss, and breakeven.",
+    previewUrl: "https://www.optionpilot.tech/",
+    live: "https://www.optionpilot.tech/",
+    code: "https://github.com/Chidanandareddyj/OptionPilot",
   },
   {
     title: "Feature Review",
@@ -53,14 +71,47 @@ export const projects: Project[] = [
     description:
       "AI-powered route-level code review for Next.js apps. Maps each route into a reviewable feature, sends scoped context to the Cursor SDK, validates evidence, and writes structured findings.",
     preview: "cli",
+    cli: {
+      bin: "feature-review",
+      lines: [
+        { command: "npm i -g feature-review" },
+        { command: "feature-review map", output: "discovered 12 routes as features" },
+        {
+          command: "feature-review review --limit 3",
+          output: "reviewed · findings validated · report written",
+        },
+      ],
+      footer: "npm package · Cursor SDK · Next.js",
+    },
     live: "https://www.npmjs.com/package/feature-review",
     code: "https://github.com/Chidanandareddyj/featurereview",
   },
   {
-    title: "Simulated Decision",
-    tags: ["Next.js", "Tailwind CSS",  "Census Data", "Decision Prediction", "Supabase"],
+    title: "codehand",
+    tags: ["TypeScript", "MCP", "CLI", "npm"],
     description:
-      "Simulate and predict decisions from census data",
+      "Lets an AI bot hand coding work to a local coding agent on the same computer, via MCP or CLI. Works with OpenCode, Claude Code, Codex, and Antigravity.",
+    preview: "cli",
+    cli: {
+      bin: "codehand",
+      lines: [
+        { command: "npx -y codehand" },
+        { command: "npx -y codehand agents --json" },
+        {
+          command:
+            'npx -y codehand start --repo ./app --prompt "..." --delegate opencode --json',
+        },
+      ],
+      footer: "npm package · MCP · OpenCode",
+    },
+    live: "https://www.npmjs.com/package/codehand",
+    code: "https://github.com/Chidanandareddyj/codehand",
+  },
+  {
+    title: "Simulated Decision",
+    tags: ["Next.js", "LangChain", "LangGraph", "Prisma", "PostgreSQL"],
+    description:
+      "Delhi Census Twin: a Census 2011 synthetic population for NCT Delhi, with LangChain and LangGraph used to run archetype-clustered decision polls.",
     previewUrl: "https://simulatedecision.vercel.app/",
     live: "https://simulatedecision.vercel.app/",
     code: "https://github.com/Chidanandareddyj/simulatedecision",
@@ -95,20 +146,19 @@ export const experiences: Experience[] = [
   {
     role: "Full Stack Developer Intern",
     company: "VIT-AP",
-    period: "Apr 2025 - Present",
+    period: "Apr 2025 - June 2026",
     location: "Amaravati, Andhra Pradesh",
     bullets: [
-      "Led redevelopment of the VIT-AP official website with customized UI/UX updates.",
-      "Boosted user engagement by 30% through improved interface and experience updates.",
-      "Used Strapi CMS to design and manage web-enabled systems for data collection across multiple content collections.",
-      "Reduced data retrieval time by 40% and improved site responsiveness.",
+      "Led redevelopment of the VIT-AP official website, raising page engagement by 30% and key-action conversions by 18%, and cutting the bounce rate by 12%.",
+      "Deployed Strapi CMS on AWS EC2 with RDS PostgreSQL, S3 media storage, and IAM roles.",
+      "Standardized Strapi content collections, cutting content retrieval time by 40% and improving site responsiveness by 25%, with 99.9% uptime during content publish.",
     ],
-    tech: ["React.js", "Next.js", "Strapi CMS", "UI/UX", "Content Collections", "Web Systems"],
+    tech: ["React.js", "Next.js", "Strapi CMS", "AWS", "PostgreSQL"],
   },
   {
     role: "Software Developer",
     company: "Sripto Pvt. Ltd",
-    period: "Jun 2025 - Aug 2025",
+    period: "Jun 2025 - Nov 2025",
     location: "Remote",
     bullets: [
       "Designed and integrated comprehensive avatar workflows within the APIs module, including dataset selection, log viewing, and testing interfaces.",
@@ -123,12 +173,13 @@ export const experiences: Experience[] = [
 export type SkillGroup = [string, string[]];
 
 export const skillGroups: SkillGroup[] = [
-  ["Languages", ["C/C++", "JavaScript", "TypeScript", "Python", "SQL"]],
+  ["Languages", ["C/C++", "Java", "JavaScript", "TypeScript", "Python", "SQL"]],
   ["Frontend", ["React.js", "Next.js", "Tailwind CSS"]],
-  ["Backend & APIs", ["Node.js", "Express.js", "Flask"]],
-  ["Databases", ["PostgreSQL", "MongoDB", "Supabase", "Prisma"]],
+  ["Backend & APIs", ["Node.js", "Express.js", "FastAPI", "Spring Boot"]],
+  ["Databases", ["PostgreSQL", "MongoDB", "Supabase", "Prisma", "Neon"]],
   ["Tools & Platforms", ["Git", "GitHub", "AWS", "Docker", "Postman", "Vercel"]],
-  ["AI-Assisted Development", ["Codex", "Cursor", "Claude Code",]],
+  ["AI", ["LangChain", "LangGraph"]],
+  ["AI-Assisted Development", ["Codex", "Cursor", "Claude Code"]],
 ];
 
 export type Repository = [string, string, string, string];
@@ -155,7 +206,7 @@ export const repositories: Repository[] = [
 ];
 
 export const sideQuests = [
-  "Computer Science student at VIT-AP with a CGPA of 8.99 and expected graduation in June 2027.",
+  "Computer Science student at VIT-AP.",
   "Builds and deploys full-stack applications from concept to production using React.js, Next.js, and Python.",
   "Uses AI tools throughout the development lifecycle to accelerate delivery, debug faster, and improve code quality.",
 ];
