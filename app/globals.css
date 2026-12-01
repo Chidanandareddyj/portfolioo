@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Geist Pixel Square";
-  src: url("https://hrsht.me/_next/static/media/GeistPixel_Square.p.31e87829.woff2") format("woff2");
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
   font-display: swap;
   font-weight: 500;
 }
