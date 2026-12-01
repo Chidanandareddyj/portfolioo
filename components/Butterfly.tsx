@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 type Point = { x: number; y: number };
 
@@ -18,8 +18,32 @@ function randomTarget(): Point {
   };
 }
 
+function subscribeMotionPreference(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeMotionPreference,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => true,
+  );
+}
+
+function useIsClient() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
 export function Butterfly() {
-  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isClient = useIsClient();
+  const mounted = isClient && !prefersReducedMotion;
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
   // Kept in refs so the animation loop never triggers React re-renders.
@@ -29,12 +53,7 @@ export function Butterfly() {
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
-    setMounted(true);
+    if (!mounted) return;
 
     // Start somewhere on screen and pick a first destination.
     pos.current = randomTarget();
@@ -103,12 +122,13 @@ export function Butterfly() {
     };
     window.addEventListener("resize", handleResize);
 
+    const timeoutId = timeoutRef.current;
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", handleResize);
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+      if (timeoutId) window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [mounted]);
 
   if (!mounted) return null;
 

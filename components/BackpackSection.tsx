@@ -16,7 +16,7 @@ export function BackpackSection() {
           </div>
           <div className="relative w-48 h-48 md:w-64 md:h-64 animate-float order-1 md:order-2 shrink-0">
             <img
-                src="/Bagpack.png"
+                src="/bagpack.png"
               alt="My Bagpack"
               className="absolute inset-0 h-full w-full object-contain"
             />

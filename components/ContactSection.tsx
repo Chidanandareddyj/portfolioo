@@ -13,7 +13,7 @@ export function ContactSection() {
                 Let&apos;s build something beautiful together. Reach out!
               </h2>
               <p className="font-serif text-xl md:text-2xl italic opacity-80 max-w-xl">
-                Let&apos;s build something beautiful together. Reach out!
+                Email, call, or find me on GitHub and LinkedIn.
               </p>
             </div>
             <div className="relative w-36 h-36 md:w-64 md:h-64 animate-float order-1 md:order-2 shrink-0">
@@ -48,7 +48,7 @@ export function ContactSection() {
             ))}
           </div>
           <a
-            href={profile.linkedin}
+            href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-3 w-full p-6 bg-theme-brand text-theme-bg rounded-xl hover:bg-theme-brand/90 transition-colors group mt-8"

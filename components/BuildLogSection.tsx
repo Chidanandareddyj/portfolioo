@@ -13,6 +13,11 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
   }
 
   if (project.preview === "cli") {
+    const cli = project.cli;
+    const bin = cli?.bin ?? project.title;
+    const lines = cli?.lines ?? [];
+    const footer = cli?.footer;
+
     return (
       <div className="absolute inset-0 bg-theme-bg p-4 font-raleway text-theme-text">
         <div className="flex h-full flex-col overflow-hidden rounded-xl border border-theme-text/10 bg-[#1a1a1a] shadow-sm">
@@ -21,27 +26,20 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             <span className="ml-2 font-mono text-[10px] tracking-wide text-white/40">
-              feature-review
+              {bin}
             </span>
           </div>
           <div className="flex flex-1 flex-col gap-2.5 overflow-hidden p-3 font-mono text-[11px] leading-relaxed sm:text-xs">
-            <p>
-              <span className="text-theme-brand">$</span>{" "}
-              <span className="text-white/80">npm i -g feature-review</span>
-            </p>
-            <p>
-              <span className="text-theme-brand">$</span>{" "}
-              <span className="text-white/80">feature-review map</span>
-            </p>
-            <p className="text-white/35">→ discovered 12 routes as features</p>
-            <p>
-              <span className="text-theme-brand">$</span>{" "}
-              <span className="text-white/80">feature-review review --limit 3</span>
-            </p>
-            <p className="text-white/35">→ reviewed · findings validated · report written</p>
-            <p className="mt-auto text-white/25">
-              npm package · Cursor SDK · Next.js
-            </p>
+            {lines.map((line) => (
+              <div key={`${line.command}-${line.output ?? ""}`}>
+                <p className="break-words">
+                  <span className="text-theme-brand">$</span>{" "}
+                  <span className="text-white/80">{line.command}</span>
+                </p>
+                {line.output ? <p className="text-white/35">→ {line.output}</p> : null}
+              </div>
+            ))}
+            {footer ? <p className="mt-auto text-white/25">{footer}</p> : null}
           </div>
         </div>
       </div>
@@ -81,7 +79,7 @@ export function BuildLogSection() {
               Build <span className="text-theme-text">Log</span>
             </h2>
             <p className="font-serif text-xl md:text-2xl italic opacity-80 max-w-xl">
-              Some of my  projects.
+              Some of my projects.
             </p>
           </div>
           <div className="relative w-48 h-48 md:w-52 md:h-52 order-1 md:order-2 shrink-0">

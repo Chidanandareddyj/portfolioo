@@ -1,6 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import { assetBase } from "./data";
-
 type SectionHeaderProps = {
   title: string;
   accent: string;
