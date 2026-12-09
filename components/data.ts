@@ -51,7 +51,7 @@ export const projects: Project[] = [
     title: "Byte Learn",
     tags: ["Next.js", "FastAPI", "Docker", "Manim", "Prisma", "Supabase"],
     description:
-      "Turns a text prompt into a chalkboard-style narrated lesson. FastAPI and Docker run the Manim animation pipeline, and lessons can be narrated in nine Indian languages.",
+      "Turns a text prompt into a chalkboard-style narrated lesson. FastAPI and Docker run the Manim animation pipeline, and lessons are narrated in English.",
     previewUrl: "https://bytelearn17.vercel.app/",
     live: "https://bytelearn17.vercel.app/",
     code: "https://github.com/Chidanandareddyj/Byte_Learn_17",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     title: "OptionPilot",
     tags: ["Next.js", "TypeScript", "Prisma", "Neon", "Upstox"],
     description:
-      "Options strategy engine for NSE and BSE F&O. It prices 12 multi-leg strategies on live Upstox option chains, then shows payoff, max profit and loss, and breakeven.",
+      "Options strategy engine for NSE F&O. It prices 12 multi-leg strategies on live Upstox option chains, then shows payoff, max profit and loss, and breakeven.",
     previewUrl: "https://www.optionpilot.tech/",
     live: "https://www.optionpilot.tech/",
     code: "https://github.com/Chidanandareddyj/OptionPilot",
